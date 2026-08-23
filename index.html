@@ -3,16 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DaniezOnSFUSD - Kiosk Hub</title>
+    <title>DaniezOnSFUSD - Official Kiosk</title>
     <style>
         :root {
-            /* Core Theme Colors */
             --amethyst: #9966CC;
             --alder-purple: #4D0F28;
-            --bg-dark: #0a0a0a;
-            --card-bg: #141414;
-            --text-main: #f5f5f5;
-            --text-muted: #a0a0a0;
+            --bg-dark: #0f0f11;
+            --card-bg: #1a1a1d;
+            --text-light: #f4f4f5;
+            --accent: #b388ff;
         }
 
         * {
@@ -20,71 +19,102 @@
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
-            user-select: none; /* Prevents text highlighting on touch */
+            user-select: none; /* Prevents text selection on touch */
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-dark);
-            color: var(--text-main);
+            color: var(--text-light);
+            height: 100vh;
             display: flex;
             flex-direction: column;
-            height: 100vh;
-            overflow: hidden; /* Perfect for kiosk mode */
+            overflow: hidden;
         }
 
-        /* Header / Top Bar */
+        /* Header */
         header {
             background: linear-gradient(135deg, var(--alder-purple) 0%, var(--amethyst) 100%);
-            padding: 20px 30px;
+            padding: 25px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
             z-index: 10;
         }
 
-        .brand h1 {
-            font-size: 26px;
+        header h1 {
+            font-size: 32px;
             font-weight: 800;
-            letter-spacing: 1.5px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
         }
 
-        .brand span {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-
-        .status-bar {
-            display: flex;
-            gap: 25px;
-            font-size: 22px;
-            font-weight: 600;
-            align-items: center;
-        }
-
-        .kiosk-badge {
-            font-size: 14px;
+        .header-tag {
+            font-size: 18px;
             background: rgba(0,0,0,0.3);
-            padding: 5px 12px;
+            padding: 8px 16px;
             border-radius: 20px;
             border: 1px solid rgba(255,255,255,0.2);
         }
 
-        /* Main Tablet Grid */
-        .grid-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            padding: 30px;
+        /* Navigation Tabs */
+        .nav-container {
+            display: flex;
+            background-color: #111;
+            border-bottom: 3px solid var(--alder-purple);
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--text-light);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.6;
+        }
+
+        .nav-tab.active {
+            opacity: 1;
+            background-color: var(--card-bg);
+            color: var(--accent);
+            border-bottom: 4px solid var(--amethyst);
+        }
+
+        /* Content Areas */
+        .content-section {
+            display: none;
             flex-grow: 1;
+            padding: 40px;
             overflow-y: auto;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .content-section.active {
+            display: grid;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Layout Grids */
+        .grid-layout {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            height: 100%;
         }
 
         .card {
             background-color: var(--card-bg);
             border-radius: 16px;
-            padding: 25px;
+            padding: 30px;
             border-top: 4px solid var(--amethyst);
             box-shadow: 0 8px 20px rgba(0,0,0,0.4);
             display: flex;
@@ -93,237 +123,194 @@
 
         .card h2 {
             color: var(--amethyst);
-            font-size: 22px;
+            font-size: 28px;
             margin-bottom: 20px;
             border-bottom: 2px solid var(--alder-purple);
             padding-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
-        /* Buttons & Launchers */
-        .btn-grid {
+        /* Big Action Buttons */
+        .action-btn {
+            background: linear-gradient(45deg, var(--alder-purple), var(--amethyst));
+            color: white;
+            border: none;
+            padding: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            margin-top: auto;
+            box-shadow: 0 6px 15px rgba(153, 102, 204, 0.4);
+            transition: transform 0.1s;
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Lists and Typography */
+        p.bio {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: var(--alder-purple);
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        .bias-list {
+            list-style: none;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
         }
 
-        .btn {
-            background: rgba(77, 15, 40, 0.4); /* Alder purple tinted */
-            color: var(--text-main);
-            border: 1px solid var(--alder-purple);
-            padding: 18px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            text-align: center;
-            text-decoration: none;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .btn:active {
-            transform: scale(0.96);
-        }
-
-        .btn.primary {
-            background: linear-gradient(45deg, var(--alder-purple), var(--amethyst));
-            border: none;
-            grid-column: span 2;
-            font-size: 18px;
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(153, 102, 204, 0.3);
-        }
-
-        /* Lists */
-        .info-list {
-            list-style: none;
-            flex-grow: 1;
-        }
-
-        .info-list li {
-            margin-bottom: 12px;
-            font-size: 16px;
-            background: rgba(255,255,255,0.03);
-            padding: 10px 15px;
+        .bias-list li {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
             border-radius: 8px;
-            border-left: 3px solid var(--alder-purple);
+            border-left: 4px solid var(--amethyst);
+            font-size: 18px;
         }
 
-        .info-list span {
-            color: var(--amethyst);
-            font-weight: 700;
+        .bias-list span.group {
             display: block;
             font-size: 14px;
-            margin-bottom: 2px;
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-
-        /* Hardware Controls */
-        .hardware-controls {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: auto;
-        }
-
-        .range-slider {
-            width: 100%;
-            accent-color: var(--amethyst);
-        }
-
     </style>
 </head>
 <body>
 
-    <!-- Top Status Bar -->
     <header>
-        <div class="brand">
-            <h1>DaniezOnSFUSD</h1>
-            <span>Terminal Workspace</span>
-        </div>
-        <div class="status-bar">
-            <div class="kiosk-badge" id="kiosk-status">Fully Kiosk API: Checking...</div>
-            <div id="battery-display">🔋 --%</div>
-            <div id="clock">00:00</div>
-        </div>
+        <h1>DaniezOnSFUSD</h1>
+        <div class="header-tag">Public Hub</div>
     </header>
 
-    <!-- Main Content -->
-    <div class="grid-container">
-        
-        <!-- Column 1: App Drawer -->
+    <div class="nav-container">
+        <button class="nav-tab active" onclick="switchTab('home')">🏠 Home & Projects</button>
+        <button class="nav-tab" onclick="switchTab('interests')">🎧 Music & Gaming</button>
+    </div>
+
+    <!-- HOME TAB -->
+    <div id="home" class="content-section active grid-layout">
         <div class="card">
-            <h2>App Launcher</h2>
-            <div class="btn-grid">
-                <div class="btn">🎮 Geo Dash</div>
-                <div class="btn">⚔️ MSF</div>
-                <div class="btn">⛏️ Minecraft</div>
-                <div class="btn">✈️ Flight Sim</div>
-                <!-- Fully Kiosk App Launchers (Requires package names if using API) -->
-                <button class="btn primary" onclick="launchApp('com.android.settings')">⚙️ Android Settings</button>
+            <h2>About Daniez</h2>
+            <p class="bio">Welcome to my official kiosk! I'm an SFUSD student, coder, gamer, and K-pop fan.</p>
+            <div>
+                <span class="tag-pill">He/Him</span>
+                <span class="tag-pill">SFUSD</span>
+                <span class="tag-pill">Developer</span>
+            </div>
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--accent); margin-bottom: 10px;">Tech Stack</h3>
+                <p style="font-size: 18px; color: #bbb;">HTML5, Supabase, GitHub Pages</p>
             </div>
         </div>
 
-        <!-- Column 2: Dev Hub -->
-        <div class="card">
-            <h2>Development Hub</h2>
-            <div class="btn-grid" style="margin-bottom: 20px;">
-                <a href="https://github.com/daniezonsfusd" class="btn primary">
-                    DaniezOnSFUSD Grid PvP Public Beta Testing
-                </a>
-                <div class="btn">GitHub Status: 🟢</div>
-                <div class="btn">Supabase: 🟢</div>
+        <div class="card" style="border-top-color: #ff3366;">
+            <h2>Live Project</h2>
+            <p class="bio">Currently working on a custom 2D grid fighting game. Check the status below or sign up for testing if you go to my school.</p>
+            <div style="background: rgba(0,0,0,0.4); padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                <h3 style="color: #4CAF50;">Status: ONLINE</h3>
             </div>
-            
-            <ul class="info-list" style="margin-top: 15px;">
-                <li><span>Recent Commits</span> HTML frontend updates</li>
-                <li><span>Database</span> Connected to user_profiles</li>
-                <li><span>Local Network</span> <span id="ip-address">Loading...</span></li>
+            <button class="action-btn">
+                DanieOnSFUSD GRID PVP<br>PUBLIC BETA TESTING
+            </button>
+        </div>
+    </div>
+
+    <!-- INTERESTS TAB -->
+    <div id="interests" class="content-section grid-layout">
+        <div class="card">
+            <h2>K-Pop Bias List</h2>
+            <ul class="bias-list">
+                <!-- IVE highlighted at top -->
+                <li style="border-left-color: #ff3366; background: rgba(255, 51, 102, 0.1);">
+                    <span class="group" style="color: #ff3366;">IVE (Ultimate)</span> Rei & Wonyoung
+                </li>
+                <li><span class="group">BABYMONSTER</span> Asa & Ruka</li>
+                <li><span class="group">ILLIT</span> Minju & Iroha</li>
+                <li><span class="group">LE SSERAFIM</span> Chaewon</li>
+                <li><span class="group">MEOVV</span> Sooin</li>
+                <li><span class="group">Hearts2Hearts</span> Stella</li>
+                <li><span class="group">BTS & ENHYPEN</span> Ian</li>
             </ul>
         </div>
 
-        <!-- Column 3: K-Pop & Kiosk Settings -->
         <div class="card">
-            <h2>Trackers & Controls</h2>
-            
-            <ul class="info-list" style="max-height: 200px; overflow-y: auto; margin-bottom: 20px;">
-                <li><span>IVE</span> Rei, Wonyoung</li>
-                <li><span>BABYMONSTER</span> Asa, Ruka</li>
-                <li><span>ILLIT</span> Minju, Iroha</li>
-                <li><span>LE SSERAFIM</span> Chaewon</li>
-                <li><span>MEOVV</span> Sooin</li>
-                <li><span>Hearts2Hearts</span> Stella</li>
-                <li><span>BTS & ENHYPEN</span> Ian</li>
-            </ul>
-
-            <div class="hardware-controls">
-                <div>
-                    <label style="font-size: 14px; color: var(--text-muted);">Screen Brightness</label>
-                    <input type="range" min="0" max="255" value="128" class="range-slider" id="brightness-slider">
+            <h2>Current Games</h2>
+            <p class="bio">Catch me playing these when I'm not coding.</p>
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 10px;">
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-size: 20px; border-left: 4px solid var(--alder-purple);">
+                    🟦 Geometry Dash
                 </div>
-                <div class="btn-grid">
-                    <button class="btn" onclick="toggleScreensaver()">Screensaver</button>
-                    <button class="btn" onclick="location.reload()">Reload UI</button>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-size: 20px; border-left: 4px solid var(--alder-purple);">
+                    ⚔️ Marvel Strike Force
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-size: 20px; border-left: 4px solid var(--alder-purple);">
+                    ⛏️ Minecraft
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; font-size: 20px; border-left: 4px solid var(--alder-purple);">
+                    ✈️ Flight Simulators
                 </div>
             </div>
         </div>
-
     </div>
 
     <script>
-        // --- 1. Clock Logic ---
-        function updateClock() {
-            const now = new Date();
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            const ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12;
-            hours = hours ? hours : 12; 
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            document.getElementById('clock').innerText = `${hours}:${minutes} ${ampm}`;
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Deselect all tabs
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+            
+            resetIdleTimer(); // Reset timer when someone interacts
         }
-        setInterval(updateClock, 1000);
-        updateClock();
 
-        // --- 2. Fully Kiosk Browser API Integration ---
-        // Docs check: Fully Kiosk exposes the 'fully' object globally
-        function initFullyKiosk() {
-            const kioskBadge = document.getElementById('kiosk-status');
-            const batteryDisplay = document.getElementById('battery-display');
-            const ipDisplay = document.getElementById('ip-address');
-            const brightnessSlider = document.getElementById('brightness-slider');
+        // --- Idle Timer Logic (Perfect for Public Kiosks) ---
+        // Returns the kiosk to the "Home" tab if nobody touches it for 60 seconds
+        let idleTime = 0;
+        const IDLE_TIMEOUT = 60; // seconds
 
-            if (typeof fully !== "undefined") {
-                kioskBadge.innerText = "Fully API: Active";
-                kioskBadge.style.borderColor = "var(--amethyst)";
-                
-                // Fetch IP
-                ipDisplay.innerText = fully.getIp4Address() || "Offline";
-
-                // Setup Battery Monitor loop
-                setInterval(() => {
-                    const level = fully.getBatteryLevel();
-                    const isPlugged = fully.isPlugged();
-                    const icon = isPlugged ? "⚡" : "🔋";
-                    batteryDisplay.innerText = `${icon} ${level}%`;
-                }, 5000);
-                batteryDisplay.innerText = `🔋 ${fully.getBatteryLevel()}%`;
-
-                // Hardware Brightness Control [0 - 255]
-                brightnessSlider.value = fully.getScreenBrightness();
-                brightnessSlider.addEventListener('input', (e) => {
-                    fully.setScreenBrightness(e.target.value);
-                });
-
-            } else {
-                kioskBadge.innerText = "Fully API: Disabled/Browser";
-                ipDisplay.innerText = "127.0.0.1 (Local)";
+        function timerIncrement() {
+            idleTime = idleTime + 1;
+            if (idleTime > IDLE_TIMEOUT) {
+                switchTab('home'); // Go back to default screen
+                idleTime = 0; // Reset
             }
         }
 
-        // --- 3. App Launching Helpers ---
-        function launchApp(packageName) {
-            if (typeof fully !== "undefined") {
-                fully.startApplication(packageName);
-            } else {
-                alert("App launching requires Fully Kiosk Browser.");
-            }
+        function resetIdleTimer() {
+            idleTime = 0;
         }
 
-        function toggleScreensaver() {
-            if (typeof fully !== "undefined") {
-                fully.startScreensaver();
-            } else {
-                alert("Screensaver triggered (API missing)");
-            }
-        }
-
-        // Initialize on load
-        window.onload = initFullyKiosk;
+        // Listen for touches to reset the timer
+        window.onload = function() {
+            document.body.addEventListener('touchstart', resetIdleTimer, true);
+            document.body.addEventListener('click', resetIdleTimer, true);
+            setInterval(timerIncrement, 1000); // Check every second
+        };
     </script>
 </body>
 </html>
